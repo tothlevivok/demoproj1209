@@ -1,0 +1,102 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:demoproj1209.ViewModels"
+             xmlns:win="clr-namespace:demoproj1209"
+             x:Class="demoproj1209.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             Background="#1A1A1D">
+    <Grid ColumnDefinitions="400,*" Margin="32">
+
+        <!-- Input panel -->
+        <Border Background="#25252B" CornerRadius="20" Padding="32" Margin="0,0,16,0"
+                BoxShadow="0 8 32 0 #40000000">
+            <StackPanel Spacing="20">
+
+                <StackPanel Spacing="4" Margin="0,0,0,16">
+                    <TextBlock Text="Személyek kezelése" Foreground="#FFFFFF" FontSize="26" FontWeight="Bold"/>
+                    <TextBlock Text="Új személy hozzáadása" Foreground="#666666" FontSize="14"/>
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Text="NÉV" Foreground="#FF6B6B" FontSize="11" FontWeight="SemiBold" Margin="4,0,0,0"/>
+                    <TextBox Text="{Binding NameInput}" Background="#1E1E22"
+                             Foreground="#E8E8E8" CornerRadius="10" Padding="16,14"
+                             BorderBrush="#333338" BorderThickness="1" FontSize="15"/>
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Text="KOR" Foreground="#FF6B6B" FontSize="11" FontWeight="SemiBold" Margin="4,0,0,0"/>
+                    <TextBox Text="{Binding AgeInput}" Background="#1E1E22"
+                             Foreground="#E8E8E8" CornerRadius="10" Padding="16,14"
+                             BorderBrush="#333338" BorderThickness="1" FontSize="15"/>
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Text="NEM" Foreground="#FF6B6B" FontSize="11" FontWeight="SemiBold" Margin="4,0,0,0"/>
+                    <TextBox Text="{Binding GenderInput}" Background="#1E1E22"
+                             Foreground="#E8E8E8" CornerRadius="10" Padding="16,14"
+                             BorderBrush="#333338" BorderThickness="1" FontSize="15"/>
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Text="E-MAIL" Foreground="#FF6B6B" FontSize="11" FontWeight="SemiBold" Margin="4,0,0,0"/>
+                    <TextBox Text="{Binding EmailInput}" Background="#1E1E22"
+                             Foreground="#E8E8E8" CornerRadius="10" Padding="16,14"
+                             BorderBrush="#333338" BorderThickness="1" FontSize="15"/>
+                </StackPanel>
+
+                <Button Command="{Binding AddCommand}" Content="+ Hozzáadás"
+                        Background="#FF6B6B" Foreground="White" CornerRadius="10"
+                        Padding="20,16" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Margin="0,12,0,0"
+                        FontSize="16" FontWeight="SemiBold"/>
+
+                <!-- 🔹 SAVE & LOAD BUTTONS -->
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,0">
+                    <Button Content="💾 Save"
+                            Command="{Binding SaveCommand}"
+                            Background="#3A3A40"
+                            Foreground="White"
+                            CornerRadius="10"
+                            Padding="20,14"
+                            HorizontalAlignment="Stretch"
+                            FontSize="15"
+                            FontWeight="SemiBold"/>
+
+                    <Button Content="📂 Load"
+                            Command="{Binding LoadCommand}"
+                            Background="#3A3A40"
+                            Foreground="White"
+                            CornerRadius="10"
+                            Padding="20,14"
+                            HorizontalAlignment="Stretch"
+                            FontSize="15"
+                            FontWeight="SemiBold"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+        <!-- People list -->
+        <Border Grid.Column="1" Background="#25252B" CornerRadius="20" Margin="16,0,0,0"
+                BoxShadow="0 8 32 0 #40000000">
+            <Grid RowDefinitions="Auto,*">
+                <StackPanel Margin="32,24,32,16">
+                    <TextBlock Text="Személyek listája" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="Kattints a nyílra a részletekért" Foreground="#666666" FontSize="13" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" Margin="16,0,16,16">
+                    <ItemsControl ItemsSource="{Binding People}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <win:UserControl1/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+    </Grid>
+</UserControl>
